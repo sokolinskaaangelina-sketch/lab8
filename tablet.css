@@ -1,0 +1,236 @@
+/* Адаптация для планшетов */
+@media (min-width: 861px) and (max-width: 1100px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    touch-action: pan-y;
+    overscroll-behavior-x: none;
+  }
+  .page, .wrap, .hero, section, footer {
+    max-width: 100%;
+    overflow-x: clip;
+    touch-action: pan-y;
+  }
+
+  /* Убираем огромные отступы между страницами */
+  .page {
+    min-height: auto;
+    padding: 44px clamp(28px, 4.5vw, 56px) 28px;
+  }
+
+  /* Первая страница */
+  #home {
+    min-height: 0;
+    height: auto;
+    align-items: flex-start;
+    padding: 74px 36px 24px;
+  }
+  .hero {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-height: 0;
+    height: auto;
+  }
+  /* Надпись «АНГЕЛИНА» в 2 раза меньше по высоте */
+  .hero-title {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    margin: 30px 0 0;
+    line-height: 0;
+  }
+  .hero-title svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  /* Фотка в 2 раза больше (310px -> 620px) */
+  .hero-photo {
+    position: absolute;
+    z-index: 3;
+    left: 53%;
+    top: 0;
+    bottom: auto;
+    height: 700px;
+    transform: translateX(-50%);
+    -webkit-mask-image: linear-gradient(180deg, #000 90%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 90%, transparent 100%);
+  }
+  .hero-photo img {
+    height: 100%;
+    width: auto;
+    max-width: none;
+    filter: drop-shadow(0 20px 50px rgba(0, 0, 0, .5));
+  }
+  .hero-info {
+    position: relative;
+    z-index: 4;
+    left: 0;
+    bottom: auto;
+    margin-top: 230px;
+    padding-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 14px;
+  }
+  .tagline {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: clamp(17px, 2.1vw, 24px);
+    line-height: 1.4;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--text);
+    max-width: 18em;
+  }
+  .btns {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .btns .btn {
+    white-space: nowrap;
+    padding: 12px 20px;
+    font-size: 10px;
+    letter-spacing: .22em;
+  }
+  .btns .btn svg { width: 14px; height: 14px; }
+  .bspot { position: relative; display: inline-flex; align-items: center; }
+  .butterfly {
+    width: clamp(78px, 7.5vw, 104px);
+    left: 100%;
+    right: auto;
+    top: 50%;
+    bottom: auto;
+    margin-left: 14px;
+    transform: translateY(-50%) translateX(14px) rotate(-6deg);
+  }
+  .butterfly.show {
+    transform: translateY(-50%) translateX(0);
+  }
+
+  /* Меню и счётчик цветов не трогаем */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    transform: none;
+    justify-content: center;
+    padding: 22px clamp(20px, 5vw, 64px);
+  }
+  .links {
+    flex-direction: row;
+    gap: clamp(22px, 4vw, 56px);
+    padding: 0;
+    border: 0;
+    background: none;
+    backdrop-filter: none;
+  }
+  .links button { font-size: 11px; letter-spacing: .3em; }
+  .hunt-badge {
+    left: clamp(20px, 5vw, 64px);
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 8px 14px;
+  }
+
+  /* Положение цветов как на ПК */
+  .deco { width: calc(var(--s) * 1vw); min-width: var(--min, 110px); }
+
+  .wrap { max-width: 1240px; }
+
+  /* Арки с фото растянуты: верх на уровне верхнего блока, низ равен нижней границе блоков с текстом */
+  .ach, .skills {
+    gap: clamp(24px, 4vw, 56px);
+    align-items: stretch;
+  }
+  .ach > div:not(.arch), .skills > div:not(.arch) {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .ach h2, .skills h2 {
+    margin-bottom: 20px;
+  }
+  .arch {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    min-height: 100%;
+    aspect-ratio: auto;
+    align-self: stretch;
+    margin: 0 auto;
+  }
+  .arch .clip {
+    clip-path: inset(-18% -14% 0 -14% round 0 0 20px 20px);
+  }
+  .arch .clip img {
+    height: 104%;
+    width: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .row {
+    grid-template-columns: clamp(110px, 12vw, 150px) 1fr;
+    gap: clamp(16px, 2.4vw, 32px);
+    padding: 16px 20px;
+  }
+  .row p { font-size: clamp(13px, 1.25vw, 14.5px); }
+  .tiles { gap: 14px; }
+  .tile { padding: 20px 16px; }
+  .tile h3 { font-size: 16px; }
+  .tile p { font-size: 12px; }
+
+  #about {
+    padding-top: 44px;
+    padding-bottom: 24px;
+  }
+  .stage { height: min(56vh, 560px); min-height: 460px; }
+  /* Арка в разделе «Чуть больше обо мне» (рамка и фото) в 1.5 раза меньше */
+  #about .aphoto {
+    width: min(226px, 26vw);
+    max-width: 226px;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 3/4;
+    align-self: auto;
+  }
+  #about .aphoto .clip img {
+    height: 112%;
+    width: auto;
+    max-width: none;
+    object-fit: unset;
+  }
+  .fcard { width: min(250px, 23vw); min-width: 190px; }
+
+  /* Подвал без лишнего пустого отступа */
+  .foot {
+    padding: 16px clamp(20px, 6vw, 90px) 32px;
+    overflow: hidden;
+  }
+  .foot-inner {
+    gap: 28px;
+    padding: 28px 0 8px;
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+  }
+  .f-left { gap: clamp(22px, 3vw, 44px); }
+  .f-brand { font-size: clamp(34px, 3.6vw, 52px); padding: 2px clamp(22px, 3vw, 44px) 8px 0; }
+  .f-links { gap: clamp(16px, 2vw, 28px); }
+  .f-links button { font-size: 11px; letter-spacing: .3em; }
+}
